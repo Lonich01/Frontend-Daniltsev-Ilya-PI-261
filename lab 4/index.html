@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа № 4 — Асинхронный JavaScript</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 32px 18px;
+            font-family: Arial, sans-serif;
+            color: #202938;
+            background: #f3f6fb;
+        }
+
+        main {
+            width: min(100%, 1000px);
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            text-align: center;
+        }
+
+        .subtitle {
+            margin: 0 0 30px;
+            text-align: center;
+            color: #687386;
+        }
+
+        .section-heading {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 28px 0 16px;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+        }
+
+        .users-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .user-card, .fact-card {
+            padding: 20px;
+            border: 1px solid #e1e7f0;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 3px 12px rgba(28, 45, 75, 0.05);
+        }
+
+        .user-card h3 {
+            margin: 0 0 12px;
+            color: #2458a6;
+        }
+
+        .user-card p {
+            margin: 8px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .user-card a {
+            color: #2458a6;
+            text-decoration: none;
+        }
+
+        .user-card a:hover {
+            text-decoration: underline;
+        }
+
+        button {
+            padding: 10px 16px;
+            border: 0;
+            border-radius: 8px;
+            color: white;
+            background: #2458a6;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #19447f;
+        }
+
+        button:focus-visible, a:focus-visible {
+            outline: 3px solid #8bb8ff;
+            outline-offset: 3px;
+        }
+
+        .status {
+            padding: 14px;
+            border-radius: 8px;
+            background: #e9eef6;
+            color: #45536a;
+        }
+
+        .error {
+            background: #fff0f0;
+            color: #a12626;
+        }
+
+        .fact-card p {
+            line-height: 1.6;
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 24px 12px;
+            }
+        }
+    </style>
+    <script src="./index.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>Пользователи и интересные факты</h1>
+        <p class="subtitle">Данные загружаются из открытых API с помощью Fetch API</p>
+
+        <section aria-labelledby="users-title">
+            <div class="section-heading">
+                <h2 id="users-title">Список пользователей</h2>
+                <button id="reload-users" type="button">Обновить список</button>
+            </div>
+            <div id="users-list" class="users-list" aria-live="polite">
+                <p class="status">Загрузка пользователей...</p>
+            </div>
+        </section>
+
+        <section aria-labelledby="fact-title">
+            <div class="section-heading">
+                <h2 id="fact-title">Случайный факт о кошках</h2>
+                <button id="new-fact" type="button">Другой факт</button>
+            </div>
+            <div class="fact-card">
+                <p id="fact" aria-live="polite">Загрузка интересного факта...</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
